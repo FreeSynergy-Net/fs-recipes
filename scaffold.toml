@@ -13,7 +13,7 @@ categories = ["Office"]
 starter_min = "0.0.25"
 "fs:link" = "*=linked,process"
 summary = { en = "Recipes", de = "Rezepte" }
-description = { en = "Browse recipes: a list, a recipe page with its ingredient lines, and the quantities for the number of servings you choose. Read only.", de = "Rezepte durchsehen: eine Liste, eine Rezeptseite mit den Zutaten und die Mengen für die gewählte Portionenzahl. Nur lesen." }
+description = { en = "Browse recipes: a list, a recipe page with its ingredient lines, and servings as written; scaling comes with the module (CHECKLIST.md). Read only.", de = "Rezepte durchsehen: eine Liste, eine Rezeptseite mit den Zutaten und Portionen wie geschrieben; das Skalieren kommt mit dem Modul (CHECKLIST.md). Nur lesen." }
 
 # PLACEHOLDER id: `fs-blueprint check` requires a contract id. No `recipes.capnp` exists BY DESIGN (the module serves forms, there is no Cap'n Proto contract); the program provides none (`provides = []`). The id is the sha256 of `net.freesynergy.Recipes` (first 8 bytes, top bit set), a name-derived value that stands for no schema file.
 [contract]
