@@ -1,15 +1,16 @@
-# fs-recipes
+# FreeSynergy Recipes
 
-A recipe program, like a cooking site: recipes with ingredient lines, a servings scaler and units. It is a test program for units, objects and ingredients. It has no code of its own: only Forms, a manifest, texts, icon names and sample data; the logic lives in modules.
+A recipe program, read only: a list of recipes and, for the chosen one, a recipe page with its ingredient lines. The quantities are meant to follow the number of servings you choose (nothing is stored).
 
-## Status
+This repository is a data package (a program that is only a description, CLAUDE.md section 12 of the project): a manifest, a forms description, texts, packaging and ten sample recipes. It holds no code. The recipes are owned by the module `recipe` ([fs-module-recipe](https://github.com/FreeSynergy-Net/fs-module-recipe)), which does not exist as code yet; this description is written against what that module WILL serve, and every assumption is a card in [CHECKLIST.md](CHECKLIST.md).
 
-Nothing is built yet. This repo holds the idea and its open items (see CHECKLIST.md). The modules it needs are described in the cut of the test programs.
+- Needs: the module `recipe` 0.0.1 or newer (forms `rows@1.1.0`, `single-record@1.3.0`; commands `recipe.list`, `recipe.get`), all assumed.
+- No `recipes.capnp` exists by design; the contract id in `scaffold.toml` is only a placeholder the blueprint check demands.
+- Read only: there is no button that creates, changes or deletes a recipe.
+- Sample data: [sample/recipes.toml](sample/recipes.toml), 10 simple original recipes, a fixed set for pictures and development; quantities carry units (g, ml, pcs, tbsp, tsp).
+- Layout: [forms/recipes.toml](forms/recipes.toml), described in [forms/README.md](forms/README.md). Design: [DESIGN.md](DESIGN.md). Open work: [CHECKLIST.md](CHECKLIST.md).
+- Written with AI help (Claude).
 
-## Part of FreeSynergy
+Part of [FreeSynergy](https://github.com/FreeSynergy-Net).
 
-FreeSynergy is a family of programs that are free for everyone and keep your data yours. The documentation, the manifesto and the overall plan live in [fs-documentation](https://github.com/FreeSynergy-Net/fs-documentation).
-
-## AI participation
-
-This repo was prepared with the help of an AI assistant (Claude, by Anthropic). Texts and plans written by it are marked as such, and a person reviews what is published.
+Licensed under either of [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.

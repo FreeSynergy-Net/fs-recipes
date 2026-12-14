@@ -1,0 +1,46 @@
+# Blueprint of fs-recipes (schema 2, ADR 0099 addendum 2026-11-18). Data-only package: no code (CLAUDE.md section 12).
+# The recipes are owned by the module `recipe` (repo fs-module-recipe; a Recipe EXTENDS CreativeWork, section 7a.4); this program only SHOWS them, read only. The forms description lies in forms/, the sample data in sample/.
+# The module does not exist as code yet: everything below that names it is an ASSUMPTION about what it WILL serve (CHECKLIST.md, one card each).
+schema = 2
+
+[program]
+name = "recipes"
+version = "0.0.1"
+skeleton = "0.1.0"
+capability = "recipe"
+categories = ["Office"]
+# Same floor as fs-workflows and fs-people: the host that draws a layout with the block `board-detail` and a `select`.
+starter_min = "0.0.25"
+"fs:link" = "*=linked,process"
+summary = { en = "Recipes", de = "Rezepte" }
+description = { en = "Browse recipes: a list, a recipe page with its ingredient lines, and the quantities for the number of servings you choose. Read only.", de = "Rezepte durchsehen: eine Liste, eine Rezeptseite mit den Zutaten und die Mengen für die gewählte Portionenzahl. Nur lesen." }
+
+# PLACEHOLDER id: `fs-blueprint check` requires a contract id. No `recipes.capnp` exists BY DESIGN (the module serves forms, there is no Cap'n Proto contract); the program provides none (`provides = []`). The id is the sha256 of `net.freesynergy.Recipes` (first 8 bytes, top bit set), a name-derived value that stands for no schema file.
+[contract]
+version = "0.1"
+id = "0xf4f4895040833765"
+provides = []
+
+[ci]
+release = "87cf0b0168075e12fc3f75f90c9d0aca32e23024"
+
+# Art 1: the module recipe (fs-module-recipe) owns the types Recipe and IngredientLine. ASSUMED to serve the forms rows@1.1.0 (the list) and single-record@1.3.0 (one recipe with its ingredient lines) and the commands recipe.list and recipe.get; ASSUMED to have NO write command. Floor 0.0.1: the first version (no code, no tag yet).
+[[module]]
+name = "recipe"
+kind = "standard"
+version = "0.0.1"
+
+[[type]]
+name = "Recipe"
+module = "recipe"
+
+[[type]]
+name = "IngredientLine"
+module = "recipe"
+
+# ONE frontend: the list of the recipes and the page of the chosen one (forms/recipes.toml). `standard` is the `id` of the forms file. `recommended`: the program package carries `Recommends:` this frontend package.
+[[frontend]]
+standard = "recipes"
+layout = "forms/recipes.toml"
+covers = ["Recipe.list", "Recipe.get"]
+recommended = true
