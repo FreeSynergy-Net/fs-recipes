@@ -1,0 +1,174 @@
+# forms description of the fs-recipes frontend "recipes" (the one frontend). IMPORT FORM ONLY (ADR 0096 point 6): the description
+# lives as data in forms.db; this file is imported and is never read at run time. READ ONLY: no menu entry, action or binding names a
+# command that writes (no create, update or delete); a description never invents one. Nothing is written, not even the servings.
+# Pattern: Prototype - modelled on fs-workflows forms/workflows.toml (a select that chooses the record, a block that shows it).
+# Names (blocks, slots, fields, forms) are NAMES: no code, no expression. Component ids = contract/blocks/*.toml of fs-components (block contract 0.4).
+# THE MODULE `recipe` DOES NOT EXIST AS CODE YET. Everything that names it is an ASSUMPTION (a card each in CHECKLIST.md): the contract range, the type names, the field names `name`, `description`, `servings`, `ingredients`, `quantityLine`.
+# Source 1 = ONE recipe (form single-record@1.3.0, type Recipe, scope = the recipe id: the host puts the id chosen in the select in place of `{selected-list}`; the module serves a single record only with an id as scope, like the person module).
+# Source 2 = the list of the recipes (form rows@1.1.0, type Recipe, NO scope key = empty scope, the convention of the module workflow): name, short description, servings; the search by name is the module's filter.
+# SERVINGS (view input): the page should show the quantities for N servings, N chosen by the person, nothing stored. The single-record form has no scale input known today (CHECKLIST.md): the page shows the recipe UNSCALED (the servings of the recipe and its quantities as written). When the module serves a scale input (a number of servings as a parameter of recipe.get, scaling each Quantity exactly), the page binds it; no scaling is done or faked here.
+schema = 3
+kind = "frontend"
+id = "recipes"
+extends = "net.freesynergy.Recipes"
+exec = "fs-forms-run"
+title = "recipes-title"
+style = "default"
+
+[[requires]]
+elem = "requires:1"
+contract = "recipe@>=0.0.1, <0.1.0"
+
+[[source]]
+elem = "source:1"
+n = 1
+contract = "recipe@>=0.0.1, <0.1.0"
+type = "Recipe"
+scope = "{selected-list}"
+
+[[source]]
+elem = "source:2"
+n = 2
+contract = "recipe@>=0.0.1, <0.1.0"
+type = "Recipe"
+
+[[menu]]
+elem = "menu:0"
+kind = "standard-program"
+
+[[menu]]
+elem = "menu:3"
+kind = "standard-help"
+
+[[page]]
+elem = "page:recipes"
+page = "recipes"
+frame = "workbench"
+navigation = "list-detail"
+
+# The list of the recipes: the select shows the chosen one and lists all of source 2 (name, short description, servings). Nothing is chosen at first: the first one is.
+[[page.place]]
+elem = "block:recipes/list"
+at = "side"
+block = "select"
+source = 2
+set = { what = "recipes-pick-what", at-start = "first" }
+
+# The recipe page: title = the name, the properties = the short description, the servings and the ingredient lines (each line: item, quantity with its unit as one value). No lock, no actions: nothing here writes.
+[[page.place]]
+elem = "block:recipes/main"
+at = "main"
+block = "board-detail"
+source = 1
+
+[[page.place.bind]]
+elem = "binding:recipes/main/record/0"
+slot = "record"
+nth = 0
+
+[[page.place.bind]]
+elem = "binding:recipes/main/title/0"
+slot = "title"
+nth = 0
+field = "name"
+role = "display"
+
+[[page.place.bind]]
+elem = "binding:recipes/main/properties/0"
+slot = "properties"
+nth = 0
+field = "description"
+role = "display"
+
+[[page.place.bind]]
+elem = "binding:recipes/main/properties/1"
+slot = "properties"
+nth = 1
+field = "servings"
+role = "display"
+
+[[page.place.bind]]
+elem = "binding:recipes/main/properties/2"
+slot = "properties"
+nth = 2
+field = "ingredients"
+role = "display"
+
+# States the host shows without code: a locked binding is shown as a notice, never an empty area.
+[[page.place]]
+elem = "block:recipes/partial"
+at = "partial"
+block = "partial-notice"
+
+[[page.place]]
+elem = "block:recipes/empty"
+at = "empty"
+block = "empty-state"
+title = "recipes-empty-title"
+text = "recipes-empty-text"
+
+# Words. The shared words of the common set (`common.*`, CLAUDE.md section 7a.8) do not exist yet in any repo; the host's standard menus bring their own. The words of the fields (name, servings, ingredients, units) are the module's, never copied here.
+
+[[message]]
+elem = "message:recipes-title/de"
+key = "recipes-title"
+lang = "de"
+text = "Rezepte"
+
+[[message]]
+elem = "message:recipes-title/en"
+key = "recipes-title"
+lang = "en"
+text = "Recipes"
+
+[[message]]
+elem = "message:recipes-pick-what/de"
+key = "recipes-pick-what"
+lang = "de"
+text = "Rezept"
+
+[[message]]
+elem = "message:recipes-pick-what/en"
+key = "recipes-pick-what"
+lang = "en"
+text = "Recipe"
+
+[[message]]
+elem = "message:recipes-empty-title/de"
+key = "recipes-empty-title"
+lang = "de"
+text = "Noch keine Rezepte"
+
+[[message]]
+elem = "message:recipes-empty-title/en"
+key = "recipes-empty-title"
+lang = "en"
+text = "No recipes yet"
+
+[[message]]
+elem = "message:recipes-empty-text/de"
+key = "recipes-empty-text"
+lang = "de"
+text = "Das Modul recipe liefert noch keine Rezepte."
+
+[[message]]
+elem = "message:recipes-empty-text/en"
+key = "recipes-empty-text"
+lang = "en"
+text = "The module recipe serves no recipes yet."
+
+# Sample data for pictures and development (--sample-data), never real entries and never written out: the FIXED set of 10 recipes of sample/recipes.toml (id `recipe.sample`), the same on every run. The fixed source `recipe.sample` is an ASSUMPTION: the module (or fs-forms-testdata) has to serve it from that file (CHECKLIST.md).
+[sample]
+anchor = { month = "2026-12", zone = "Europe/Berlin" }
+
+[[sample.set]]
+source = 1
+form = "single-record@^1.3.0"
+type = "Recipe"
+fixed = "recipe.sample"
+
+[[sample.set]]
+source = 2
+form = "rows@^1.1.0"
+type = "Recipe"
+fixed = "recipe.sample"

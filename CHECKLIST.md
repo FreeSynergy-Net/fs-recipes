@@ -2,9 +2,27 @@
 
 Idea: recipes = a test program for units, objects and ingredients (zero code: Forms + manifest + texts + sample data).
 
-These are the open items for this repo.
+These are the open items for this repo (CLAUDE.md section 6). Tick the existing line in the commit that does the work.
 
-- [ ] TP-4: program description (Forms): list, recipe page, scale servings, ingredient lines; sample data (10 recipes) - waits for TP-3 (fs-module-recipe)
-- [ ] licence files like the sibling repos
+- [x] licence files like the sibling repos (14.12.)
+- [x] 14.12. TP-4: program description (Forms): list, recipe page, ingredient lines; sample data (10 recipes) - written against the assumed module; scaling is the card below
+- [ ] 14.12. the module `recipe` (fs-module-recipe, TP-3, after MV-2 `CreativeWork`) does not exist as code: every module name, form, field and command in this repo is an ASSUMPTION; re-check against the real module when it has a tag
+- [ ] 14.12. assumed forms of the module: `rows@1.1.0` (list, no scope key) and `single-record@1.3.0` (one recipe, scope = the recipe id); check versions and field names (`name`, `description`, `servings`, `ingredients`)
+- [ ] 14.12. assumed commands `recipe.list` and `recipe.get` (covers `Recipe.list`, `Recipe.get`); capability key `recipe` in fs-kernel-interfaces
+- [ ] 14.12. scale input: `single-record@1.3.0` has no servings input known; ask for a parameter `servings` (a view input of recipe.get, exact scaling of each Quantity, one rounding rule as data, `{piece}` lines by their dimension) and bind it in forms/recipes.toml; until then the page is unscaled
+- [ ] 14.12. blueprint catalog (`fs-tool-release/crates/fs-blueprint/catalog/fs.toml`) lacks the capability `recipe` and the module `recipe`: `fs-blueprint check` of this repo is red (`capability-unknown`, `module-unknown`) until both are added
+- [ ] 14.12. `[contract] id` in scaffold.toml is a name-derived placeholder (no `recipes.capnp` by design); drop it when the blueprint allows a program without a contract (fs-tool-release card)
+- [ ] 14.12. module floor `recipe` 0.0.1: raise to the first tag of fs-module-recipe; pins `[ci] release` and the CI callers follow the fs-tool-release pin of the day
+- [ ] 14.12. the fixed sample source `recipe.sample` (`[[sample.set]]`) is assumed: the module or fs-forms-testdata must serve `sample/recipes.toml` under that name; check that the host accepts `fixed =` for the type `Recipe`
+- [ ] 14.12. sample data: unit words (g, ml, pcs, tbsp, tsp) are plain words; move to the unit codes of the units module (UCUM style, `{piece}`) and `UnitRef` when it takes them; ingredient items are text objects (en, de), later references to products of the resource module (D2 of the cut)
+- [ ] 14.12. sample data licence object: every sample set carries a licence object after the licence cut (LC-1); the recipes are original, under the licence of this repo
+- [ ] 14.12. check that the package (RPM, kind data) carries `sample/`
+- [ ] 14.12. the list is a `select` (dropdown) because the host draws no other block with source rows today; place `grid` or `sidebar` with the columns name, servings and the search by name when the host binds them (fs-forms-run card)
+- [ ] 14.12. the recipe page uses the block `board-detail` (the one detail block with a record, a title and display properties); place `detail-page` or a lines table for the ingredients when the host binds them (fs-components card)
+- [ ] 14.12. shared words: no `common.*` set exists yet; when it does, use it for the standard words and keep only `recipes-*` here
+- [ ] 14.12. icons: the package names no icon yet; add the freedesktop name (e.g. `emblem-favorite` or a food icon of fs-icons) in scaffold.toml when the blueprint takes an icon key and fs-icons offers it
+- [ ] 14.12. steps of a recipe (text objects), times, nutrition, allergens (EU list as data), pictures: later, with the module
+- [ ] 14.12. write forms (create, change, delete a recipe): later, when the module has the commands
+- [ ] 14.12. NOT verified: the window in a real session with the installed package; only the layout check and a picture of the description with sample data
 
 Prepared with the help of an AI assistant (Claude).
