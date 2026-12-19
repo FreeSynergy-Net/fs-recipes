@@ -6,7 +6,7 @@ These are the open items for this repo (CLAUDE.md section 6). Tick the existing 
 
 - [x] licence files like the sibling repos (14.12.)
 - [x] 14.12. TP-4: program description (Forms): list, recipe page, ingredient lines; sample data (10 recipes) - written against the assumed module; scaling is the card below
-- [ ] 14.12. the module `recipe` (fs-module-recipe, TP-3, after MV-2 `CreativeWork`) does not exist as code: every module name, form, field and command in this repo is an ASSUMPTION; re-check against the real module when it has a tag
+- [ ] 19.12. the module `recipe` has tag v0.0.1 (released); every module name, form, field and command in this repo is an ASSUMPTION; re-check against the real module when it has a tag
 - [ ] 14.12. assumed forms of the module: `rows@1.1.0` (list, no scope key) and `single-record@1.3.0` (one recipe, scope = the recipe id); check versions and field names (`name`, `description`, `recipeYield`, `recipeIngredient`: schema.org Recipe names; recipeYield = Quantity with the count unit {serving})
 - [ ] 14.12. assumed commands `recipe.list` and `recipe.get` (covers `Recipe.list`, `Recipe.get`); capability key `recipe` in fs-kernel-interfaces
 - [ ] 14.12. scale input: `single-record@1.3.0` has no servings input known; ask for a parameter `servings` (a view input of recipe.get, exact scaling of each Quantity, one rounding rule as data, `{piece}` lines by their dimension) and bind it in forms/recipes.toml; until then servings are shown as written and scaling comes with the module
