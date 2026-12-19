@@ -1,6 +1,6 @@
 # Shipped sample data of fs-recipes: a FIXED set of 10 simple original recipes for pictures and development. Never invented at run time, never written out, no network.
 # Shape (IMPORT form, TOML): one `[[recipe]]` per recipe. Names and descriptions carry en and de together (one text object per value). A quantity is a value WITH its unit
-# (`{ value, unit }`), never a bare number: units g, ml, pcs (pieces), tbsp (tablespoon), tsp (teaspoon). The unit codes are plain words until the units module fixes the codes (CHECKLIST.md).
+# (`{ value, unit }`), never a bare number; unit codes are UCUM: g, mL, {piece}, [tbs_us] (tablespoon), [tsp_us] (teaspoon). The yield `recipeYield` is a quantity with the count unit {serving}; the ingredients are `recipeIngredient` (schema.org Recipe names). The ingredient item is inline text for now (it becomes a product reference later, CHECKLIST.md).
 # All recipes are written for this repo (simple, original, no copied text). Licence: the licence of this repo (MIT or Apache-2.0).
 schema = 1
 id = "recipe.sample"
@@ -9,112 +9,112 @@ id = "recipe.sample"
 id = "tomato-soup"
 name = { en = "Tomato soup", de = "Tomatensuppe" }
 description = { en = "A smooth soup of ripe tomatoes, onion and a little cream.", de = "Eine sämige Suppe aus reifen Tomaten, Zwiebel und etwas Sahne." }
-servings = 4
-ingredient = [
+recipeYield = { value = 4, unit = "{serving}" }
+recipeIngredient = [
   { item = { en = "Tomatoes", de = "Tomaten" }, quantity = { value = 800, unit = "g" } },
-  { item = { en = "Onion", de = "Zwiebel" }, quantity = { value = 1, unit = "pcs" } },
-  { item = { en = "Vegetable stock", de = "Gemüsebrühe" }, quantity = { value = 500, unit = "ml" } },
-  { item = { en = "Cream", de = "Sahne" }, quantity = { value = 100, unit = "ml" } },
-  { item = { en = "Olive oil", de = "Olivenöl" }, quantity = { value = 2, unit = "tbsp" } },
+  { item = { en = "Onion", de = "Zwiebel" }, quantity = { value = 1, unit = "{piece}" } },
+  { item = { en = "Vegetable stock", de = "Gemüsebrühe" }, quantity = { value = 500, unit = "mL" } },
+  { item = { en = "Cream", de = "Sahne" }, quantity = { value = 100, unit = "mL" } },
+  { item = { en = "Olive oil", de = "Olivenöl" }, quantity = { value = 2, unit = "[tbs_us]" } },
 ]
 
 [[recipe]]
 id = "pancakes"
 name = { en = "Pancakes", de = "Pfannkuchen" }
 description = { en = "Thin pancakes from a simple batter of flour, milk and eggs.", de = "Dünne Pfannkuchen aus einem einfachen Teig aus Mehl, Milch und Eiern." }
-servings = 4
-ingredient = [
+recipeYield = { value = 4, unit = "{serving}" }
+recipeIngredient = [
   { item = { en = "Flour", de = "Mehl" }, quantity = { value = 250, unit = "g" } },
-  { item = { en = "Milk", de = "Milch" }, quantity = { value = 500, unit = "ml" } },
-  { item = { en = "Eggs", de = "Eier" }, quantity = { value = 3, unit = "pcs" } },
+  { item = { en = "Milk", de = "Milch" }, quantity = { value = 500, unit = "mL" } },
+  { item = { en = "Eggs", de = "Eier" }, quantity = { value = 3, unit = "{piece}" } },
   { item = { en = "Butter", de = "Butter" }, quantity = { value = 30, unit = "g" } },
-  { item = { en = "Salt", de = "Salz" }, quantity = { value = 1, unit = "tsp" } },
+  { item = { en = "Salt", de = "Salz" }, quantity = { value = 1, unit = "[tsp_us]" } },
 ]
 
 [[recipe]]
 id = "vegetable-curry"
 name = { en = "Vegetable curry", de = "Gemüsecurry" }
 description = { en = "A mild curry of potatoes, carrots and chickpeas in coconut milk.", de = "Ein mildes Curry aus Kartoffeln, Karotten und Kichererbsen in Kokosmilch." }
-servings = 4
-ingredient = [
+recipeYield = { value = 4, unit = "{serving}" }
+recipeIngredient = [
   { item = { en = "Potatoes", de = "Kartoffeln" }, quantity = { value = 500, unit = "g" } },
   { item = { en = "Carrots", de = "Karotten" }, quantity = { value = 300, unit = "g" } },
   { item = { en = "Chickpeas, cooked", de = "Kichererbsen, gekocht" }, quantity = { value = 240, unit = "g" } },
-  { item = { en = "Coconut milk", de = "Kokosmilch" }, quantity = { value = 400, unit = "ml" } },
-  { item = { en = "Curry powder", de = "Currypulver" }, quantity = { value = 2, unit = "tbsp" } },
-  { item = { en = "Onion", de = "Zwiebel" }, quantity = { value = 2, unit = "pcs" } },
+  { item = { en = "Coconut milk", de = "Kokosmilch" }, quantity = { value = 400, unit = "mL" } },
+  { item = { en = "Curry powder", de = "Currypulver" }, quantity = { value = 2, unit = "[tbs_us]" } },
+  { item = { en = "Onion", de = "Zwiebel" }, quantity = { value = 2, unit = "{piece}" } },
 ]
 
 [[recipe]]
 id = "garlic-pasta"
 name = { en = "Pasta with garlic and oil", de = "Pasta mit Knoblauch und Öl" }
 description = { en = "Spaghetti tossed in warm olive oil with garlic and parsley.", de = "Spaghetti in warmem Olivenöl mit Knoblauch und Petersilie." }
-servings = 2
-ingredient = [
+recipeYield = { value = 2, unit = "{serving}" }
+recipeIngredient = [
   { item = { en = "Spaghetti", de = "Spaghetti" }, quantity = { value = 200, unit = "g" } },
-  { item = { en = "Garlic cloves", de = "Knoblauchzehen" }, quantity = { value = 4, unit = "pcs" } },
-  { item = { en = "Olive oil", de = "Olivenöl" }, quantity = { value = 60, unit = "ml" } },
-  { item = { en = "Parsley", de = "Petersilie" }, quantity = { value = 1, unit = "tbsp" } },
+  { item = { en = "Garlic cloves", de = "Knoblauchzehen" }, quantity = { value = 4, unit = "{piece}" } },
+  { item = { en = "Olive oil", de = "Olivenöl" }, quantity = { value = 60, unit = "mL" } },
+  { item = { en = "Parsley", de = "Petersilie" }, quantity = { value = 1, unit = "[tbs_us]" } },
 ]
 
 [[recipe]]
 id = "oat-porridge"
 name = { en = "Oat porridge", de = "Haferbrei" }
 description = { en = "Warm porridge of rolled oats and milk, sweetened with honey.", de = "Warmer Brei aus Haferflocken und Milch, mit Honig gesüßt." }
-servings = 2
-ingredient = [
+recipeYield = { value = 2, unit = "{serving}" }
+recipeIngredient = [
   { item = { en = "Rolled oats", de = "Haferflocken" }, quantity = { value = 80, unit = "g" } },
-  { item = { en = "Milk", de = "Milch" }, quantity = { value = 400, unit = "ml" } },
-  { item = { en = "Honey", de = "Honig" }, quantity = { value = 1, unit = "tbsp" } },
-  { item = { en = "Apple", de = "Apfel" }, quantity = { value = 1, unit = "pcs" } },
+  { item = { en = "Milk", de = "Milch" }, quantity = { value = 400, unit = "mL" } },
+  { item = { en = "Honey", de = "Honig" }, quantity = { value = 1, unit = "[tbs_us]" } },
+  { item = { en = "Apple", de = "Apfel" }, quantity = { value = 1, unit = "{piece}" } },
 ]
 
 [[recipe]]
 id = "potato-salad"
 name = { en = "Potato salad", de = "Kartoffelsalat" }
 description = { en = "A cold salad of boiled potatoes, onion and a light vinegar dressing.", de = "Ein kalter Salat aus gekochten Kartoffeln, Zwiebel und leichter Essigsoße." }
-servings = 6
-ingredient = [
+recipeYield = { value = 6, unit = "{serving}" }
+recipeIngredient = [
   { item = { en = "Potatoes", de = "Kartoffeln" }, quantity = { value = 1000, unit = "g" } },
-  { item = { en = "Onion", de = "Zwiebel" }, quantity = { value = 1, unit = "pcs" } },
-  { item = { en = "Vegetable stock", de = "Gemüsebrühe" }, quantity = { value = 150, unit = "ml" } },
-  { item = { en = "Vinegar", de = "Essig" }, quantity = { value = 3, unit = "tbsp" } },
-  { item = { en = "Oil", de = "Öl" }, quantity = { value = 3, unit = "tbsp" } },
+  { item = { en = "Onion", de = "Zwiebel" }, quantity = { value = 1, unit = "{piece}" } },
+  { item = { en = "Vegetable stock", de = "Gemüsebrühe" }, quantity = { value = 150, unit = "mL" } },
+  { item = { en = "Vinegar", de = "Essig" }, quantity = { value = 3, unit = "[tbs_us]" } },
+  { item = { en = "Oil", de = "Öl" }, quantity = { value = 3, unit = "[tbs_us]" } },
 ]
 
 [[recipe]]
 id = "lentil-soup"
 name = { en = "Lentil soup", de = "Linsensuppe" }
 description = { en = "A hearty soup of red lentils, carrots and cumin.", de = "Eine kräftige Suppe aus roten Linsen, Karotten und Kreuzkümmel." }
-servings = 4
-ingredient = [
+recipeYield = { value = 4, unit = "{serving}" }
+recipeIngredient = [
   { item = { en = "Red lentils", de = "Rote Linsen" }, quantity = { value = 200, unit = "g" } },
   { item = { en = "Carrots", de = "Karotten" }, quantity = { value = 200, unit = "g" } },
-  { item = { en = "Water", de = "Wasser" }, quantity = { value = 1000, unit = "ml" } },
-  { item = { en = "Onion", de = "Zwiebel" }, quantity = { value = 1, unit = "pcs" } },
-  { item = { en = "Cumin", de = "Kreuzkümmel" }, quantity = { value = 1, unit = "tsp" } },
+  { item = { en = "Water", de = "Wasser" }, quantity = { value = 1000, unit = "mL" } },
+  { item = { en = "Onion", de = "Zwiebel" }, quantity = { value = 1, unit = "{piece}" } },
+  { item = { en = "Cumin", de = "Kreuzkümmel" }, quantity = { value = 1, unit = "[tsp_us]" } },
 ]
 
 [[recipe]]
 id = "omelette"
 name = { en = "Cheese omelette", de = "Käseomelett" }
 description = { en = "A quick omelette of eggs and grated cheese.", de = "Ein schnelles Omelett aus Eiern und geriebenem Käse." }
-servings = 2
-ingredient = [
-  { item = { en = "Eggs", de = "Eier" }, quantity = { value = 4, unit = "pcs" } },
+recipeYield = { value = 2, unit = "{serving}" }
+recipeIngredient = [
+  { item = { en = "Eggs", de = "Eier" }, quantity = { value = 4, unit = "{piece}" } },
   { item = { en = "Cheese, grated", de = "Käse, gerieben" }, quantity = { value = 60, unit = "g" } },
   { item = { en = "Butter", de = "Butter" }, quantity = { value = 20, unit = "g" } },
-  { item = { en = "Milk", de = "Milch" }, quantity = { value = 40, unit = "ml" } },
+  { item = { en = "Milk", de = "Milch" }, quantity = { value = 40, unit = "mL" } },
 ]
 
 [[recipe]]
 id = "rice-pudding"
 name = { en = "Rice pudding", de = "Milchreis" }
 description = { en = "Round-grain rice cooked slowly in milk with a little sugar.", de = "Rundkornreis, langsam in Milch mit etwas Zucker gekocht." }
-servings = 4
-ingredient = [
+recipeYield = { value = 4, unit = "{serving}" }
+recipeIngredient = [
   { item = { en = "Round-grain rice", de = "Rundkornreis" }, quantity = { value = 200, unit = "g" } },
-  { item = { en = "Milk", de = "Milch" }, quantity = { value = 800, unit = "ml" } },
+  { item = { en = "Milk", de = "Milch" }, quantity = { value = 800, unit = "mL" } },
   { item = { en = "Sugar", de = "Zucker" }, quantity = { value = 40, unit = "g" } },
   { item = { en = "Butter", de = "Butter" }, quantity = { value = 10, unit = "g" } },
 ]
@@ -123,11 +123,11 @@ ingredient = [
 id = "flatbread"
 name = { en = "Flatbread", de = "Fladenbrot" }
 description = { en = "Soft flatbreads from a quick dough of flour, yoghurt and baking powder.", de = "Weiche Fladen aus einem schnellen Teig aus Mehl, Joghurt und Backpulver." }
-servings = 6
-ingredient = [
+recipeYield = { value = 6, unit = "{serving}" }
+recipeIngredient = [
   { item = { en = "Flour", de = "Mehl" }, quantity = { value = 300, unit = "g" } },
   { item = { en = "Yoghurt", de = "Joghurt" }, quantity = { value = 250, unit = "g" } },
-  { item = { en = "Baking powder", de = "Backpulver" }, quantity = { value = 1, unit = "tsp" } },
-  { item = { en = "Salt", de = "Salz" }, quantity = { value = 1, unit = "tsp" } },
-  { item = { en = "Oil", de = "Öl" }, quantity = { value = 2, unit = "tbsp" } },
+  { item = { en = "Baking powder", de = "Backpulver" }, quantity = { value = 1, unit = "[tsp_us]" } },
+  { item = { en = "Salt", de = "Salz" }, quantity = { value = 1, unit = "[tsp_us]" } },
+  { item = { en = "Oil", de = "Öl" }, quantity = { value = 2, unit = "[tbs_us]" } },
 ]
