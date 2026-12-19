@@ -14,6 +14,8 @@ These are the open items for this repo (CLAUDE.md section 6). Tick the existing 
 - [ ] 14.12. `[contract] id` in scaffold.toml is a name-derived placeholder (no `recipes.capnp` by design); drop it when the blueprint allows a program without a contract (fs-tool-release card)
 - [ ] 14.12. module floor `recipe` 0.0.1: raise to the first tag of fs-module-recipe; pins `[ci] release` and the CI callers follow the fs-tool-release pin of the day
 - [ ] 14.12. the fixed sample source `recipe.sample` (`[[sample.set]]`) is assumed: the module or fs-forms-testdata must serve `sample/recipes.toml` under that name; check that the host accepts `fixed =` for the type `Recipe`
+- [ ] 14.12. ONE sample set (advisor 2 + strategy): the recipe module's 10 samples are the source; remove the program's own sample recipes from this repo and the `[sample]` section that carries them; the program then shows the module's sample set (replaces the card above)
+- [ ] 14.12. bind the description to the schema.org names the module will serve (`name`, `description`, `recipeYield`, `recipeIngredient`, `recipeInstructions`); do it when the module (c6) serves them, one commit with the sample removal
 - [ ] 14.12. units: the UCUM codes in the sample (g, mL, {piece}, {serving}, [tbs_us], [tsp_us]) are checked against the units module (`UnitRef`, CUT-units rev 3) when it exists
 - [ ] 14.12. IngredientLine item becomes a Product/ProductGroup reference of the resource module later (TP-3, D2); inline text is fine in the sample now
 - [ ] 14.12. sample data licence object: every sample set carries a licence object after the licence cut (LC-1); the recipes are original, under the licence of this repo
