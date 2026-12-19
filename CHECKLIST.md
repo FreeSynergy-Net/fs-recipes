@@ -29,3 +29,6 @@ These are the open items for this repo (CLAUDE.md section 6). Tick the existing 
 - [ ] 14.12. NOT verified: the window in a real session with the installed package; only the layout check and a picture of the description with sample data
 
 Prepared with the help of an AI assistant (Claude).
+
+- [ ] 19.12. Released as 0.0.1 and served, working version, NOT tried in a real window (`dnf install fs-recipes`); first try is the open card.
+- [ ] 19.12. scaffold.toml and forms comments still say "ASSUMED" / "no tag yet": rewrite them against the real module recipe v0.0.1 (advisor2 card).
