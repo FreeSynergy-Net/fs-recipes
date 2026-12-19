@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased (0.0.1)
+## 0.0.1
+
+**Working version, not tried:** written against the module recipe v0.0.1 as described in its catalog (commands recipe.list, recipe.get); not opened in a real window, not tested here. Read only. Known gaps are cards in CHECKLIST.md.
 
 ### English
 - fs-recipes is now a data package: a read-only view of the recipes of the module `recipe` (a list, and the page of the chosen recipe). Manifest `scaffold.toml`, layout `forms/recipes.toml`, settings entry, texts (en, de), packaging (desktop file, layout file, frontend metainfo), CI callers (check, windows, release; fs-tool-release `87cf0b0168075e12fc3f75f90c9d0aca32e23024`), licence files.

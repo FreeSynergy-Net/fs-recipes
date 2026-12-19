@@ -22,7 +22,7 @@ id = "0xf4f4895040833765"
 provides = []
 
 [ci]
-release = "02313ae4f95511cbd911d9e8ec9ddbee23c67aa3"
+release = "d987828f2cc4b0f264047ca77f720850b581641e"
 
 # Art 1: the module recipe (fs-module-recipe) owns the types Recipe and IngredientLine. ASSUMED to serve the forms rows@1.1.0 (the list) and single-record@1.3.0 (one recipe with its ingredient lines) and the commands recipe.list and recipe.get; ASSUMED to have NO write command. Floor 0.0.1: the first version (no code, no tag yet).
 [[module]]

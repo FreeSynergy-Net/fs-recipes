@@ -43,11 +43,11 @@ jobs:
           persist-credentials: false
       - env:
           CARGO_REGISTRIES_FREESYNERGY_INDEX: https://github.com/FreeSynergy-Net/fs-crates
-        run: cargo install --git https://github.com/FreeSynergy-Net/fs-tool-release --rev 02313ae4f95511cbd911d9e8ec9ddbee23c67aa3 --locked --root "$RUNNER_TEMP/fsbp" fs-blueprint
+        run: cargo install --git https://github.com/FreeSynergy-Net/fs-tool-release --rev d987828f2cc4b0f264047ca77f720850b581641e --locked --root "$RUNNER_TEMP/fsbp" fs-blueprint
       - run: '"$RUNNER_TEMP/fsbp/bin/fs-blueprint" check --repo "$PWD" --talks "$PWD/.fs-documentation" --drift'
   windows:
     needs: kind
     if: needs.kind.outputs.code == 'true'
-    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/_windows-check.yml@02313ae4f95511cbd911d9e8ec9ddbee23c67aa3
+    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/_windows-check.yml@d987828f2cc4b0f264047ca77f720850b581641e
     with:
       cache: ${{ github.event_name != 'workflow_dispatch' || inputs.cache }}
