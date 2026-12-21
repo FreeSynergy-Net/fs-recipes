@@ -29,3 +29,13 @@ These are the open items for this repo (CLAUDE.md section 6). Tick the existing 
 - [ ] 14.12. NOT verified: the window in a real session with the installed package; only the layout check and a picture of the description with sample data
 
 Prepared with the help of an AI assistant (Claude).
+- [ ] 21.12. Add licence files like the sibling repos · Licence not stated
+- [ ] 21.12. No scale input yet · The recipe program has no servings scale input; a card is needed
+- [ ] 21.12. Program side: drop the own sample/recipes.toml and point to the fixed source id recipe.sample; bind the forms one to one on the schema.org names name, description, recipeYield, recipeIngredient, recipeInstructions
+- [ ] 21.12. Recipe and valueflows recipe kind · A cooking recipe fits the valueflows recipe shape; check that the kind is a kind of the base before defining its own, and names must not collide
+- [ ] 21.12. Recipe capability key in interfaces (TP-3) · The recipe capability key is missing in the interfaces contract; the catalog entry and the windows job of the recipe program wait for it
+- [ ] 21.12. Recipe code move later · Move recipe code only after the content module serves schema.org names
+- [ ] 21.12. Recipe program as description only · new program repo with forms for list, recipe page, scaling and ingredient lines, and ten sample recipes; no code
+- [ ] 21.12. Recipes read-only slice · Read-only recipe module with ingredient lines as quantities, product as text, ten sample recipes; scaling later
+- [ ] 21.12. Recipes scaffold comments still say assumed · the recipes program 0.0.1 is served, but the scaffold comments still say ASSUMED and no real window was tried
+- [ ] 21.12. Test program fs-recipes on the new shapes · Units, objects and ingredients as one of two test programs on the new shapes
