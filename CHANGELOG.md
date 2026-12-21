@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.2
+
+Fix: the frontend asked the module `recipe` for the contract `>=0.0.1, <0.1.0`, but the module serves contract 0.1.0, so the starter showed "data contract" red and refused to draw the view. The range is now `>=0.0.1, <0.2.0` in all three places of `forms/recipes.toml`; version 0.0.2 (generated files regenerated). No other change. Working version, only lightly tested.
+
 ## 0.0.1
 
 **Working version, not tried.** fs-recipes is a data package: a read-only view of the recipes of the module `recipe` (v0.0.1): a list and the page of the chosen recipe. Not opened in a real window, not tested here. The page shows the recipe unscaled (scaling is a card in CHECKLIST.md). Sample data: `sample/recipes.toml`, 10 simple original recipes. Fields use the schema.org Recipe names as the module serves them. Written with the help of Claude Sonnet 5.5 (Anthropic).

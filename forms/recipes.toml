@@ -17,19 +17,19 @@ style = "default"
 
 [[requires]]
 elem = "requires:1"
-contract = "recipe@>=0.0.1, <0.1.0"
+contract = "recipe@>=0.0.1, <0.2.0"
 
 [[source]]
 elem = "source:1"
 n = 1
-contract = "recipe@>=0.0.1, <0.1.0"
+contract = "recipe@>=0.0.1, <0.2.0"
 type = "Recipe"
 scope = "{selected-list}"
 
 [[source]]
 elem = "source:2"
 n = 2
-contract = "recipe@>=0.0.1, <0.1.0"
+contract = "recipe@>=0.0.1, <0.2.0"
 type = "Recipe"
 
 [[menu]]
