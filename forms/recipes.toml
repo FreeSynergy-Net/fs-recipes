@@ -54,45 +54,14 @@ block = "select"
 source = 2
 set = { what = "recipes-pick-what", at-start = "first" }
 
-# The recipe page: title = the name, the properties = the short description, the servings and the ingredient lines (each line: item, quantity with its unit as one value). No lock, no actions: nothing here writes.
+# The recipe page: the block `detail-page` shows the chosen record (source 1) with its fields as the module serves them (name, short description, servings, ingredient lines). `board-detail` is not built in the starter yet, `detail-page` is (groups, installer use it). No lock, no actions: nothing here writes.
 [[page.place]]
 elem = "block:recipes/main"
 at = "main"
-block = "board-detail"
+block = "detail-page"
 source = 1
-
-[[page.place.bind]]
-elem = "binding:recipes/main/record/0"
-slot = "record"
-nth = 0
-
-[[page.place.bind]]
-elem = "binding:recipes/main/title/0"
-slot = "title"
-nth = 0
-field = "name"
-role = "display"
-
-[[page.place.bind]]
-elem = "binding:recipes/main/properties/0"
-slot = "properties"
-nth = 0
-field = "description"
-role = "display"
-
-[[page.place.bind]]
-elem = "binding:recipes/main/properties/1"
-slot = "properties"
-nth = 1
-field = "recipeYield"
-role = "display"
-
-[[page.place.bind]]
-elem = "binding:recipes/main/properties/2"
-slot = "properties"
-nth = 2
-field = "recipeIngredient"
-role = "display"
+title = "recipes-detail-title"
+text = "recipes-detail-text"
 
 # States the host shows without code: a locked binding is shown as a notice, never an empty area.
 [[page.place]]
@@ -172,3 +141,27 @@ source = 2
 form = "rows@^1.0.0"
 type = "Recipe"
 fixed = "recipe.sample"
+
+[[message]]
+elem = "message:recipes-detail-title/de"
+key = "recipes-detail-title"
+lang = "de"
+text = "Rezept"
+
+[[message]]
+elem = "message:recipes-detail-title/en"
+key = "recipes-detail-title"
+lang = "en"
+text = "Recipe"
+
+[[message]]
+elem = "message:recipes-detail-text/de"
+key = "recipes-detail-text"
+lang = "de"
+text = "Zutaten und Portionen, wie das Rezept sie nennt."
+
+[[message]]
+elem = "message:recipes-detail-text/en"
+key = "recipes-detail-text"
+lang = "en"
+text = "Ingredients and servings as the recipe gives them."

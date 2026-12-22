@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-Changed (AI help, Claude Sonnet 5.5): the description was checked against the module `recipe` v0.0.1 (forms `rows` 1.0.0 and `single-record` 1.2.0, commands `recipe.list`, `recipe.get`, `recipe.scale`); the program's own `sample/recipes.toml` is removed, the forms point to the module's fixed set `recipe.sample` (one sample set, defined once). No behaviour of the forms changes.
+Changed (AI help, Claude Sonnet 5.5): the description was checked against the module `recipe` v0.0.1 (forms `rows` 1.0.0 and `single-record` 1.2.0, commands `recipe.list`, `recipe.get`, `recipe.scale`); the program's own `sample/recipes.toml` is removed, the forms point to the module's fixed set `recipe.sample` (one sample set, defined once). The recipe page uses the block `detail-page` (the starter has no `board-detail`), so the page now shows the recipe (title, short description, servings, ingredient lines) with the real module. Started as `fs-recipes`; `--sample-data` still fails with `fixed=recipe.sample` unknown (open card at the host/testdata).
 
 ## 0.0.2
 
