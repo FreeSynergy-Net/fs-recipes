@@ -5,7 +5,7 @@ schema = 2
 
 [program]
 name = "recipes"
-version = "0.0.2"
+version = "0.0.3"
 skeleton = "0.1.0"
 capability = "recipe"
 categories = ["Office"]
