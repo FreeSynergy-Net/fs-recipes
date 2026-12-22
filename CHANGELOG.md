@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+Changed (AI help, Claude Sonnet 5.5): the description was checked against the module `recipe` v0.0.1 (forms `rows` 1.0.0 and `single-record` 1.2.0, commands `recipe.list`, `recipe.get`, `recipe.scale`); the program's own `sample/recipes.toml` is removed, the forms point to the module's fixed set `recipe.sample` (one sample set, defined once). No behaviour of the forms changes.
+
 ## 0.0.2
 
 Fix: the frontend asked the module `recipe` for the contract `>=0.0.1, <0.1.0`, but the module serves contract 0.1.0, so the starter showed "data contract" red and refused to draw the view. The range is now `>=0.0.1, <0.2.0` in all three places of `forms/recipes.toml`; version 0.0.2 (generated files regenerated). No other change. Working version, only lightly tested.

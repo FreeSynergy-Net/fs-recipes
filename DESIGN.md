@@ -20,7 +20,7 @@ The recipes are objects (a Recipe EXTENDS CreativeWork, section 7a.4; ingredient
 | Recipe, IngredientLine, scaling, units | module `recipe` (units: the units cut, `Measure`/`UnitRef`) |
 | Blocks `select`, `board-detail`, `empty-state` | fs-components |
 | Window, menus, help | the forms host (Scaffold) |
-| This program | the choice of the forms, the words around them, the sample set |
+| This program | the choice of the forms and the words around them (the sample set is the module's) |
 
 ## Rules that apply to every FreeSynergy program
 - One program, one interface (ADR 0050); commands with `supported` (ADR 0066); capabilities (ADR 0068).

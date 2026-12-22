@@ -9,5 +9,5 @@ FreeSynergy Recipes: a read-only recipe program: a list of recipes, a recipe pag
   conventions of the project are the rules for this repository too (the folder `conventions/` is reserved for a copy/link).
 - Standards first (see DESIGN.md); where none exists, write one and publish it as a proposal.
 - No code here. A missing function is finished in the module `recipe`, never in this program.
-- Sample recipes are original, simple and shipped as a fixed set (`sample/recipes.toml`); never copy a recipe text from a book or a site.
+- The sample recipes are the module's fixed set `recipe.sample` (original, simple, CC0); this program ships none of its own; never copy a recipe text from a book or a site.
 - Pictures first for every frontend; the picture command is `fs-starter --description forms/recipes.toml --sample-data --picture FILE.png`.

@@ -1,6 +1,6 @@
 # Blueprint of fs-recipes (schema 2, ADR 0099 addendum 2026-11-18). Data-only package: no code (CLAUDE.md section 12).
-# The recipes are owned by the module `recipe` (repo fs-module-recipe; a Recipe EXTENDS CreativeWork, section 7a.4); this program only SHOWS them, read only. The forms description lies in forms/, the sample data in sample/.
-# The module does not exist as code yet: everything below that names it is an ASSUMPTION about what it WILL serve (CHECKLIST.md, one card each).
+# The recipes are owned by the module `recipe` (repo fs-module-recipe; a Recipe EXTENDS CreativeWork, section 7a.4); this program only SHOWS them, read only. The forms description lies in forms/, the sample set is the module's (`recipe.sample`).
+# The module `recipe` has its first tag (v0.0.1): the forms rows 1.0.0 and single-record 1.2.0 and the commands recipe.list, recipe.get, recipe.scale below were checked against its catalog/forms.json and commands.json on 22.12.2026.
 schema = 2
 
 [program]
@@ -24,7 +24,7 @@ provides = []
 [ci]
 release = "d987828f2cc4b0f264047ca77f720850b581641e"
 
-# Art 1: the module recipe (fs-module-recipe) owns the types Recipe and IngredientLine. ASSUMED to serve the forms rows@1.0.0 (the list) and single-record@1.2.0 (one recipe with its ingredient lines) and the commands recipe.list and recipe.get; ASSUMED to have NO write command. Floor 0.0.1: the first version (no code, no tag yet).
+# Art 1: the module recipe (fs-module-recipe) owns the types Recipe and IngredientLine. It serves the forms rows@1.0.0 (the list) and single-record@1.2.0 (one recipe with its ingredient lines) and the commands recipe.list, recipe.get and recipe.scale; it has NO write command yet. Floor 0.0.1: its first tag.
 [[module]]
 name = "recipe"
 kind = "standard"

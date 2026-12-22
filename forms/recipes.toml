@@ -3,7 +3,7 @@
 # command that writes (no create, update or delete); a description never invents one. Nothing is written, not even the servings.
 # Pattern: Prototype - modelled on fs-workflows forms/workflows.toml (a select that chooses the record, a block that shows it).
 # Names (blocks, slots, fields, forms) are NAMES: no code, no expression. Component ids = contract/blocks/*.toml of fs-components (block contract 0.4).
-# The module `recipe` v0.0.1 serves single-record 1.2.0 and rows 1.0.0 (its catalog/forms.json); fields name, description, recipeYield (text), recipeIngredient (text), recipeInstructions (reference). Not tried against the real host.
+# The module `recipe` v0.0.1 serves single-record 1.2.0 (action recipe.scale) and rows 1.0.0 (its catalog/forms.json, read 22.12.2026); fields name, description, recipeYield (text), recipeIngredient (text), recipeInstructions (reference). Not tried against the real host.
 # Source 1 = ONE recipe (form single-record@1.2.0, type Recipe, scope = the recipe id: the host puts the id chosen in the select in place of `{selected-list}`; the module serves a single record only with an id as scope, like the person module).
 # Source 2 = the list of the recipes (form rows@1.0.0, type Recipe, NO scope key = empty scope, the convention of the module workflow): name, short description, servings; the search by name is the module's filter.
 # SERVINGS (view input): the page should show the quantities for N servings, N chosen by the person, nothing stored. The single-record form has no scale input known today (CHECKLIST.md): the page shows the recipe UNSCALED (the servings of the recipe and its quantities as written). When the module serves a scale input (a number of servings as a parameter of recipe.get, scaling each Quantity exactly), the page binds it; no scaling is done or faked here.
@@ -157,7 +157,7 @@ key = "recipes-empty-text"
 lang = "en"
 text = "The module recipe serves no recipes yet."
 
-# Sample data for pictures and development (--sample-data), never real entries and never written out: the FIXED set of 10 recipes of sample/recipes.toml (id `recipe.sample`), the same on every run. The fixed source `recipe.sample` is an ASSUMPTION: the module (or fs-forms-testdata) has to serve it from that file (CHECKLIST.md).
+# Sample data for pictures and development (--sample-data), never real entries and never written out: the FIXED set of 10 recipes of the module `recipe` (its `data/samples.toml`, id `recipe.sample`, CC0), the same on every run; this program ships no copy of it.
 [sample]
 anchor = { month = "2026-12", zone = "Europe/Berlin" }
 
