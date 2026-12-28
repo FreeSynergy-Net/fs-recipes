@@ -37,6 +37,21 @@ elem = "menu:0"
 kind = "standard-program"
 
 [[menu]]
+elem = "menu:1"
+kind = "menu"
+label = "menu-recipe"
+
+# SERVINGS: the command `recipe.scale` of the module (access read, parameter `servings`, a number from 1) asked in the dialog of the
+# command (block `command-dialog`: the number is a field of the command, not a scope key); it acts on the recipe chosen in the list
+# and answers the scaled view that the form `single-record` opens. Nothing is written.
+[[menu.entries]]
+elem = "menu:recipe.0"
+kind = "command"
+source = 2
+command = "recipe.scale"
+on = "selected"
+
+[[menu]]
 elem = "menu:3"
 kind = "standard-help"
 
@@ -77,6 +92,18 @@ title = "recipes-empty-title"
 text = "recipes-empty-text"
 
 # Words. The shared words of the common set (`common.*`, CLAUDE.md section 7a.8) do not exist yet in any repo; the host's standard menus bring their own. The words of the fields (name, servings, ingredients, units) are the module's, never copied here.
+
+[[message]]
+elem = "message:menu-recipe/de"
+key = "menu-recipe"
+lang = "de"
+text = "Rezept"
+
+[[message]]
+elem = "message:menu-recipe/en"
+key = "menu-recipe"
+lang = "en"
+text = "Recipe"
 
 [[message]]
 elem = "message:recipes-title/de"

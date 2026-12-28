@@ -39,3 +39,5 @@ Prepared with the help of an AI assistant (Claude).
 - [ ] 21.12. Recipes read-only slice · Read-only recipe module with ingredient lines as quantities, product as text, ten sample recipes; scaling later
 - [ ] 21.12. Recipes scaffold comments still say assumed · the recipes program 0.0.1 is served, but the scaffold comments still say ASSUMED and no real window was tried
 - [ ] 21.12. Test program fs-recipes on the new shapes · Units, objects and ingredients as one of two test programs on the new shapes
+- [ ] 28.12. servings: the menu "Recipe" has one entry, the command `recipe.scale` (access read, parameter `servings`, a number from 1) on the chosen recipe; the number is asked by the block `command-dialog` (the answer of C14: no scope key carries a person-chosen number; `AskKind::Number` exists in fs-components-form). NOT proven: that the host opens the scaled view `<id>@<servings>` the command answers in the page `detail-page`, and the entry's word `menu-recipe` against the standard menu order (menu:2 is free). The older card "scale input" above is met by this entry once proven.
+
