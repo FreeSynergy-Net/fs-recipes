@@ -1,0 +1,4 @@
+recipes-title = Rezepte
+recipes-summary = Rezepte ansehen: eine Liste und zum gewählten Rezept eine Seite mit den Zutaten
+recipes-empty-why = Noch keine Rezepte. Das Modul, das die Rezepte hält, liefert bisher keine.
+recipes-help = Links ein Rezept wählen; rechts erscheinen seine Zutaten und die Portionen, wie sie angegeben sind. Dieser erste Schritt zeigt Rezepte nur an; Anlegen, Ändern und Umrechnen kommen später.

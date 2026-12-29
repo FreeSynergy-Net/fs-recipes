@@ -1,0 +1,4 @@
+recipes-title = Recipes
+recipes-summary = Browse recipes: a list, and for the chosen recipe a page with its ingredient lines
+recipes-empty-why = No recipes yet. The module that keeps the recipes serves none so far.
+recipes-help = Pick a recipe on the left; its ingredients and the servings as written show on the right. This first step only shows recipes; adding, changing and scaling come later.

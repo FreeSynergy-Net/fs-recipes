@@ -4,6 +4,11 @@ Idea: recipes = a test program for units, objects and ingredients (zero code: Fo
 
 These are the open items for this repo (CLAUDE.md section 6). Tick the existing line in the commit that does the work.
 
+
+- [ ] 29.12. FIRST STEP, NOT RELEASABLE (A1 row 13332: shape YES): the program is now `program.toml` (fs-program/1) + the fill `forms/recipes.fill.toml` (schema 4, manager template) + `texts/`; the old scaffold, the old schema-3 forms file with its three sources, the generated layout and metainfo are gone. Needed before any release tag (the user's minimum): create (the empty state offers "new" and import), edit, and delete of a recipe AND its ingredient lines through the generic words of the host (delete human only); name those words in the fill when the module serves them. No servings input and no scaled amount until `recipe.scale` exists. Not compiled or opened: no fill reader ran here.
+- [ ] 29.12. Samples stay the module's (`fixed = "recipe.sample"`): card for the module fs-module-recipe to serve that set (10 recipes, CC0, Rec 20 codes; clone c10/fc-recipe-samples, branch c10/samples-rec20); the fill's `rows@^1.1.0` sample form is the people/screenshot pattern, check when the manager fill reader exists.
+- [ ] 29.12. Module floor: `recipes >=0.1.0, <0.2.0` is the contract version of the sheet; raise it to the first tag of fs-module-recipe. Check that the fill's `grid` list block and `detail-page` show the owned ingredient lines of a recipe (the detail page shows owned parts: card for fs-forms if not).
+- [ ] 29.12. CLAUDE.md still says the chat language is German and names the old forms file and picture command: rewrite it to the new shape and English (next commit).
 - [x] licence files like the sibling repos (14.12.)
 - [x] 14.12. TP-4: program description (Forms): list, recipe page, ingredient lines; sample data (10 recipes) - written against the assumed module; scaling is the card below
 - [x] 19.12. the module `recipe` has tag v0.0.1 (released); every module name, form, field and command in this repo is an ASSUMPTION; re-check against the real module when it has a tag (done 22.12., checked: forms rows 1.0.0 and single-record 1.2.0, commands recipe.list/get/scale, fields name, description, recipeYield, recipeIngredient, recipeInstructions all match)

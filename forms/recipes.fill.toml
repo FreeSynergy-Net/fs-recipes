@@ -1,0 +1,29 @@
+# The recipes frontend: a FILL of the manager template of fs-forms (the list of the recipes, the chosen one beside it with its ingredient lines).
+# The program holds no code: the words are the host words of the module `recipes` (kinds `recipe` and `ingredient-line` of fs-module-recipe), the
+# ingredient lines are OWNED parts of their recipe and show on the detail page of the recipe (no source of their own, no second list).
+# FIRST STEP, NOT RELEASABLE: this slice only reads. No servings input and no scaled amount until the word `recipe.scale` exists. The write words
+# (new, change, delete of a recipe with its ingredient lines; delete is human only) are named here when the module serves them (CHECKLIST).
+schema = 4
+kind = "fill"
+uses = "manager@>=1.0, <2.0"
+id = "recipes-manager"
+extends = "net.freesynergy.Recipes"
+
+[param]
+title = "recipes-title"
+contract = "recipes@>=0.1.0, <0.2.0"
+type = "Recipe"
+list-block = "grid"
+detail-block = "detail-page"
+empty-text = "recipes-empty-why"
+help-topic = "recipes-help"
+
+# Sample data for pictures and development (--sample-data), never real recipes and never written out: the fixed set of the module (CHECKLIST: the module must serve it).
+[sample]
+anchor = { month = "2026-12", zone = "Europe/Berlin" }
+
+[[sample.set]]
+source = 1
+form = "rows@^1.1.0"
+type = "Recipe"
+fixed = "recipe.sample"

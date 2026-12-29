@@ -1,0 +1,16 @@
+format = "fs-program/1"
+
+[program]
+name = "recipes"
+version = "0.0.4"
+title = "recipes-title"
+icon = "emblem-favorite"
+
+[[module]]
+name = "recipes"
+requires = ">=0.1.0, <0.2.0"
+
+[[frontend]]
+name = "recipes"
+description = "forms/recipes.fill.toml"
+start = true

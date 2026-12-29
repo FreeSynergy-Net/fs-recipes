@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The program is a description of the new shape: `program.toml` and a fill of the manager template for the module `recipes` (host words); the old scaffold, forms file with its three sources and generated layout files are gone. First step, not releasable.
+
 ## 0.0.3
 
 Working version, only lightly tested, may change.
