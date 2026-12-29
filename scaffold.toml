@@ -26,17 +26,17 @@ release = "d987828f2cc4b0f264047ca77f720850b581641e"
 
 # Art 1: the module recipe (fs-module-recipe) owns the types Recipe and IngredientLine. It serves the forms rows@1.0.0 (the list) and single-record@1.2.0 (one recipe with its ingredient lines) and the commands recipe.list, recipe.get and recipe.scale; it has NO write command yet. Floor 0.0.1: its first tag.
 [[module]]
-name = "recipe"
+name = "recipes"
 kind = "standard"
 version = "0.0.1"
 
 [[type]]
 name = "Recipe"
-module = "recipe"
+module = "recipes"
 
 [[type]]
 name = "IngredientLine"
-module = "recipe"
+module = "recipes"
 
 # ONE frontend: the list of the recipes and the page of the chosen one (forms/recipes.toml). `standard` is the `id` of the forms file. `recommended`: the program package carries `Recommends:` this frontend package.
 [[frontend]]
