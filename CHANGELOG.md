@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Changed (fsf wave; AI-assisted by Claude Sonnet 5.5): the frontend file takes the header fsf/1 (format, name, extends, title, style; no schema, kind, id or exec key; the engine default applies). The body is unchanged.
+
 ## 0.0.3
 
 Working version, only lightly tested, may change.

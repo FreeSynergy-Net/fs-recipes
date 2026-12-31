@@ -7,11 +7,9 @@
 # Source 1 = ONE recipe (form single-record@1.2.0, type Recipe, scope = the recipe id: the host puts the id chosen in the select in place of `{selected-list}`; the module serves a single record only with an id as scope, like the person module).
 # Source 2 = the list of the recipes (form rows@1.0.0, type Recipe, NO scope key = empty scope, the convention of the module workflow): name, short description, servings; the search by name is the module's filter.
 # SERVINGS (view input): the page should show the quantities for N servings, N chosen by the person, nothing stored. The single-record form has no scale input known today (CHECKLIST.md): the page shows the recipe UNSCALED (the servings of the recipe and its quantities as written). When the module serves a scale input (a number of servings as a parameter of recipe.get, scaling each Quantity exactly), the page binds it; no scaling is done or faked here.
-schema = 3
-kind = "frontend"
-id = "recipes"
+format = "fsf/1"
+name = "recipes"
 extends = "net.freesynergy.Recipes"
-exec = "fs-forms-run"
 title = "recipes-title"
 style = "default"
 
