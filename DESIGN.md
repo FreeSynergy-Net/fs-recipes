@@ -3,7 +3,7 @@
 Status: the first version is a read-only view, written against a module that does not exist as code yet. What is not built says so (see CHECKLIST.md).
 
 ## What it is
-A test program for units, objects and ingredients (cut `CUT-test-programs-recipes-marketplace`, package TP-4). A pure description (CLAUDE.md section 12: no code, no own types, no copies): `scaffold.toml` (the manifest), `forms/recipes.toml` (the layout), `sample/recipes.toml` (the fixed sample set), `catalog/`, `packaging/`. The window is drawn by the forms host (`fs-starter`, `fs-forms-run`).
+A test program for units, objects and ingredients (cut `CUT-test-programs-recipes-marketplace`, package TP-4). A pure description (CLAUDE.md section 12: no code, no own types, no copies): `program.toml` (the program file), `forms/recipes.toml` (the layout), `sample/recipes.toml` (the fixed sample set), `catalog/`, `packaging/`. The window is drawn by the forms host (`fs-starter`, `fs-forms-run`).
 
 ## What it shows
 - The LIST of the recipes (form `rows@1.1.0` of the module `recipe`: name, short description, recipeYield).
@@ -19,7 +19,7 @@ The recipes are objects (a Recipe EXTENDS CreativeWork, section 7a.4; ingredient
 |---|---|
 | Recipe, IngredientLine, scaling, units | module `recipe` (units: the units cut, `Measure`/`UnitRef`) |
 | Blocks `select`, `board-detail`, `empty-state` | fs-components |
-| Window, menus, help | the forms host (Scaffold) |
+| Window, menus, help | the forms host |
 | This program | the choice of the forms and the words around them (the sample set is the module's) |
 
 ## Rules that apply to every FreeSynergy program
@@ -29,7 +29,7 @@ The recipes are objects (a Recipe EXTENDS CreativeWork, section 7a.4; ingredient
 - Own data stays in the module's store; this program stores none.
 
 ## Related decisions
-ADR 0096 (programs are a blueprint plus a forms description); ADR 0099; ADR 0074. All decisions: [fs-documentation](https://github.com/FreeSynergy-Net/fs-documentation).
+ADR 0096 (programs are a program file plus a forms description); ADR 0099; ADR 0074. All decisions: [fs-documentation](https://github.com/FreeSynergy-Net/fs-documentation).
 
 ## Open
 See CHECKLIST.md.
